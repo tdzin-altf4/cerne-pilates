@@ -56,9 +56,7 @@
     display:grid; grid-template-columns:repeat(5,1fr); height:220px; overflow:hidden;
   }
   .strip-panel{position:relative; overflow:hidden;}
-  .strip-panel:nth-child(odd){background:var(--sand);}
-  .strip-panel:nth-child(even){background:var(--sage); background:linear-gradient(160deg,var(--sage),var(--sage-deep));}
-  .strip-panel:nth-child(3){background:var(--rose);}
+  .strip-panel img{width:100%; height:100%; object-fit:cover; display:block;}
 
   /* Breath / intro */
   .intro{padding:110px 0; text-align:center;}
@@ -93,7 +91,7 @@
   .team{padding:100px 0;}
   .team-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:50px; margin-top:60px;}
   .t-photo{width:100%; aspect-ratio:3/4; background:var(--sand); margin-bottom:20px; position:relative; overflow:hidden;}
-  .t-photo svg{width:100%; height:100%;}
+  .t-photo img{width:100%; height:100%; object-fit:cover; display:block;}
   .t-card h3{font-family:'Times New Roman', Georgia, serif; font-weight:400; font-size:20px; margin-bottom:4px;}
   .t-card span{font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--sage-deep);}
   .t-card p{margin-top:10px; font-size:14px; color:var(--stone);}
@@ -113,7 +111,12 @@
   .foot-links{display:flex; gap:24px;}
 
   @media(max-width:860px){
-    .nav-links{display:none;}
+    .nav-links{
+      display:none; position:fixed; top:78px; left:0; right:0; z-index:60;
+      flex-direction:column; align-items:center; gap:20px;
+      background:var(--bone); border-bottom:1px solid var(--line); padding:26px 0;
+    }
+    .nav-links.open{display:flex;}
     .menu-toggle{display:block;}
     .hero h1{font-size:38px;}
     .hero-strip{grid-template-columns:repeat(3,1fr); height:160px;}
@@ -131,13 +134,13 @@
 <header>
   <div class="nav">
     <div class="brand">Cerne</div>
-    <nav class="nav-links">
+    <nav class="nav-links" id="navLinks">
       <a href="#metodo">Método</a>
       <a href="#horarios">Horários</a>
       <a href="#equipe">Instrutoras</a>
     </nav>
     <a href="#contato" class="nav-cta">Aula experimental</a>
-    <button class="menu-toggle" aria-label="Menu">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
   </div>
 </header>
 
@@ -152,11 +155,11 @@
     </div>
   </div>
   <div class="hero-strip">
-    <div class="strip-panel"></div>
-    <div class="strip-panel"></div>
-    <div class="strip-panel"></div>
-    <div class="strip-panel"></div>
-    <div class="strip-panel"></div>
+    <div class="strip-panel"><img src="https://images.pexels.com/photos/25599832/pexels-photo-25599832.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Estúdio de pilates"></div>
+    <div class="strip-panel"><img src="https://images.pexels.com/photos/36833354/pexels-photo-36833354.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Reformers de pilates"></div>
+    <div class="strip-panel"><img src="https://images.pexels.com/photos/25599827/pexels-photo-25599827.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sala de pilates equipada"></div>
+    <div class="strip-panel"><img src="https://images.pexels.com/photos/25596894/pexels-photo-25596894.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Estúdio de pilates minimalista"></div>
+    <div class="strip-panel"><img src="https://images.pexels.com/photos/11075080/pexels-photo-11075080.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Espaço de pilates iluminado"></div>
   </div>
 </section>
 
@@ -225,19 +228,19 @@
   </div>
   <div class="team-grid">
     <div class="t-card">
-      <div class="t-photo"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#E4DCCC"/><circle cx="150" cy="160" r="60" fill="#B08A76" opacity="0.5"/><rect x="70" y="230" width="160" height="170" rx="80" fill="#8C8577" opacity="0.35"/></svg></div>
+      <div class="t-photo"><img src="https://images.pexels.com/photos/6739935/pexels-photo-6739935.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Helena Duarte, diretora técnica"></div>
       <h3>Helena Duarte</h3>
       <span>Diretora técnica</span>
       <p>Formada em Fisioterapia, 14 anos de prática em Pilates clássico e reabilitação postural.</p>
     </div>
     <div class="t-card">
-      <div class="t-photo"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#E4DCCC"/><circle cx="150" cy="160" r="60" fill="#6E7A5C" opacity="0.4"/><rect x="70" y="230" width="160" height="170" rx="80" fill="#8C8577" opacity="0.35"/></svg></div>
+      <div class="t-photo"><img src="https://images.pexels.com/photos/6739123/pexels-photo-6739123.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Renata Kim, instrutora sênior"></div>
       <h3>Renata Kim</h3>
       <span>Instrutora sênior</span>
       <p>Especialista em Pilates para gestantes e pós-parto, com formação complementar em RPG.</p>
     </div>
     <div class="t-card">
-      <div class="t-photo"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#E4DCCC"/><circle cx="150" cy="160" r="60" fill="#B08A76" opacity="0.35"/><rect x="70" y="230" width="160" height="170" rx="80" fill="#6E7A5C" opacity="0.3"/></svg></div>
+      <div class="t-photo"><img src="https://images.pexels.com/photos/6739127/pexels-photo-6739127.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Isabela Prado, instrutora"></div>
       <h3>Isabela Prado</h3>
       <span>Instrutora</span>
       <p>Atua com turmas de aparelhos avançado e preparação física para corredores.</p>
@@ -268,6 +271,15 @@
     </div>
   </div>
 </footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+</script>
 
 </body>
 </html>
