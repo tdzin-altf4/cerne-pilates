@@ -39,6 +39,23 @@
 
   /* Hero */
   .hero{padding:70px 0 0; text-align:center; position:relative;}
+
+  /* Círculo de respiração — pulsa lentamente, como um ciclo de inspirar/expirar */
+  .breath-circle{
+    position:absolute; top:50%; left:50%; width:520px; height:520px;
+    border:1px solid rgba(110,122,92,0.35); border-radius:50%;
+    transform:translate(-50%,-50%) scale(1);
+    animation:breathe 6s ease-in-out infinite;
+    pointer-events:none; z-index:0;
+  }
+  .breath-circle::before{
+    content:''; position:absolute; inset:60px; border:1px solid rgba(110,122,92,0.25); border-radius:50%;
+  }
+  @keyframes breathe{
+    0%, 100% { transform:translate(-50%,-50%) scale(1); opacity:.7; }
+    50% { transform:translate(-50%,-50%) scale(1.08); opacity:1; }
+  }
+  .hero .wrap{position:relative; z-index:1;}
   .hero .eyebrow{font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--sage-deep); margin-bottom:28px;}
   .hero h1{
     font-family:'Times New Roman', Georgia, serif; font-weight:400;
@@ -75,6 +92,23 @@
   .methods{display:grid; grid-template-columns:repeat(3,1fr); gap:40px;}
   .m-card{text-align:center;}
   .m-icon{width:56px; height:56px; margin:0 auto 24px;}
+  .m-icon.breathing{animation:breathe-small 4s ease-in-out infinite;}
+  @keyframes breathe-small{
+    0%, 100% { transform:scale(1); }
+    50% { transform:scale(1.12); }
+  }
+
+  /* Reveal suave ao rolar (sem blur) */
+  .reveal{
+    opacity:0; transform:translateY(26px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .breath-circle, .m-icon.breathing{ animation:none; }
+    .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+  }
   .m-card h3{font-family:'Times New Roman', Georgia, serif; font-weight:400; font-size:22px; margin-bottom:12px;}
   .m-card p{color:var(--stone); font-size:14.5px; max-width:260px; margin:0 auto;}
 
@@ -145,6 +179,7 @@
 </header>
 
 <section class="hero">
+  <div class="breath-circle"></div>
   <div class="wrap">
     <div class="eyebrow">Pilates clássico em grupos reduzidos</div>
     <h1>Volte para o centro<br>do seu <em style="font-style:italic; color:var(--sage-deep);">próprio corpo</em>.</h1>
@@ -163,27 +198,27 @@
   </div>
 </section>
 
-<section class="intro wrap">
+<section class="intro wrap reveal">
   <p>Não somos uma academia. Somos um estúdio de <em>oito equipamentos</em>, com no máximo quatro alunas por turma, onde cada movimento é observado — não apenas contado.</p>
 </section>
 
 <section id="metodo" class="method-section wrap">
-  <div class="section-head">
+  <div class="section-head reveal">
     <div class="eyebrow">O método</div>
     <h2>Três pilares de cada aula</h2>
   </div>
   <div class="methods">
-    <div class="m-card">
-      <svg class="m-icon" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="none" stroke="#6E7A5C" stroke-width="1.5"/><path d="M28 14 L28 28 L38 34" fill="none" stroke="#6E7A5C" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <div class="m-card reveal">
+      <svg class="m-icon breathing" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="none" stroke="#6E7A5C" stroke-width="1.5"/><path d="M28 14 L28 28 L38 34" fill="none" stroke="#6E7A5C" stroke-width="1.5" stroke-linecap="round"/></svg>
       <h3>Respiração</h3>
       <p>Cada exercício começa e termina com a respiração — o eixo que organiza o esforço do corpo inteiro.</p>
     </div>
-    <div class="m-card">
+    <div class="m-card reveal" style="transition-delay:.08s">
       <svg class="m-icon" viewBox="0 0 56 56"><rect x="10" y="24" width="36" height="8" rx="2" fill="none" stroke="#6E7A5C" stroke-width="1.5"/><circle cx="16" cy="28" r="3" fill="#6E7A5C"/><circle cx="40" cy="28" r="3" fill="#6E7A5C"/></svg>
       <h3>Precisão</h3>
       <p>Poucas repetições, executadas com atenção total à postura — mais controle do que repetição.</p>
     </div>
-    <div class="m-card">
+    <div class="m-card reveal" style="transition-delay:.16s">
       <svg class="m-icon" viewBox="0 0 56 56"><path d="M14 42 Q28 10 42 42" fill="none" stroke="#6E7A5C" stroke-width="1.5"/><circle cx="28" cy="20" r="2.5" fill="#6E7A5C"/></svg>
       <h3>Progressão</h3>
       <p>Planos individuais revisados a cada seis semanas, ajustados ao corpo de cada aluna naquele momento.</p>
@@ -193,11 +228,11 @@
 
 <section id="horarios" class="schedule">
   <div class="wrap">
-    <div class="section-head" style="margin-bottom:44px;">
+    <div class="section-head reveal" style="margin-bottom:44px;">
       <div class="eyebrow">Agenda semanal</div>
       <h2>Turmas de segunda a sábado</h2>
     </div>
-    <div class="sched-grid">
+    <div class="sched-grid reveal">
       <div class="sched-cell head">Horário</div>
       <div class="sched-cell head">Solo</div>
       <div class="sched-cell head">Aparelhos</div>
@@ -222,24 +257,24 @@
 </section>
 
 <section id="equipe" class="team wrap">
-  <div class="section-head">
+  <div class="section-head reveal">
     <div class="eyebrow">Quem conduz</div>
     <h2>Instrutoras certificadas, presença constante</h2>
   </div>
   <div class="team-grid">
-    <div class="t-card">
+    <div class="t-card reveal">
       <div class="t-photo"><img src="https://images.pexels.com/photos/6739935/pexels-photo-6739935.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Helena Duarte, diretora técnica"></div>
       <h3>Helena Duarte</h3>
       <span>Diretora técnica</span>
       <p>Formada em Fisioterapia, 14 anos de prática em Pilates clássico e reabilitação postural.</p>
     </div>
-    <div class="t-card">
+    <div class="t-card reveal" style="transition-delay:.1s">
       <div class="t-photo"><img src="https://images.pexels.com/photos/6739123/pexels-photo-6739123.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Renata Kim, instrutora sênior"></div>
       <h3>Renata Kim</h3>
       <span>Instrutora sênior</span>
       <p>Especialista em Pilates para gestantes e pós-parto, com formação complementar em RPG.</p>
     </div>
-    <div class="t-card">
+    <div class="t-card reveal" style="transition-delay:.2s">
       <div class="t-photo"><img src="https://images.pexels.com/photos/6739127/pexels-photo-6739127.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Isabela Prado, instrutora"></div>
       <h3>Isabela Prado</h3>
       <span>Instrutora</span>
@@ -250,7 +285,7 @@
 
 <div class="band">
   <div class="wrap">
-    <blockquote>"Em seis meses, aprendi a sentar sem dor pela primeira vez em anos. Não é sobre estética — é sobre voltar a habitar o próprio corpo."</blockquote>
+    <blockquote class="reveal">"Em seis meses, aprendi a sentar sem dor pela primeira vez em anos. Não é sobre estética — é sobre voltar a habitar o próprio corpo."</blockquote>
     <cite>— Aluna há 2 anos</cite>
   </div>
 </div>
@@ -279,6 +314,24 @@
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => navLinks.classList.remove('open'));
   });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Elementos aparecem suavemente ao entrar na tela
+  const revealTargets = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('in-view'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach(el => revealObserver.observe(el));
+  }
 </script>
 
 </body>
