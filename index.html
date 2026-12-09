@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ✏️ TROQUE: título e descrição que aparecem no Google e no WhatsApp ao compartilhar o link -->
+<title>Cerne Pilates | Estúdio de Pilates em Manaus</title>
+<meta name="description" content="Cerne Pilates: aulas de pilates em aparelhos e solo, turmas de até 3 alunos, no Vieiralves, Manaus. Agende sua aula experimental pelo WhatsApp.">
+<meta name="theme-color" content="#EFEAE2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cerne Pilates | Estúdio de Pilates em Manaus">
+<meta property="og:description" content="Pilates em aparelhos e solo, turmas pequenas. Agende sua aula experimental.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234E5940'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23EFEAE2' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23EFEAE2'/%3E%3C/svg%3E">
+<style>
+/* =====================================================================
+   ✏️ CORES E FONTES — troque aqui e o site inteiro muda junto
+   ===================================================================== */
+:root{
+  --fundo:#EFEAE2;        /* fundo principal (osso) */
+  --fundo-2:#E4DCCC;      /* faixas alternadas (areia) */
+  --texto:#33302A;        /* texto principal */
+  --texto-suave:#6B655A;  /* textos secundários */
+  --destaque:#4E5940;     /* botões e títulos de destaque (sálvia escura) */
+  --destaque-2:#6E7A5C;   /* detalhes (sálvia) */
+  --acento:#B08A76;       /* toques quentes (rosé) */
+  --linha:#D6CDBB;        /* bordas */
+  --whats:#1F7A4D;        /* cor do botão de WhatsApp */
+  --fonte-titulo:Georgia,'Times New Roman',serif;
+  --fonte-texto:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --raio:18px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fundo);color:var(--texto);font:400 1rem/1.65 var(--fonte-texto);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:6px}
+.pular{position:absolute;left:-999px;top:8px;background:var(--destaque);color:#fff;padding:10px 16px;border-radius:8px;z-index:99}
+.pular:focus{left:8px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--fonte-titulo);font-weight:400;line-height:1.15}
+h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:12px}
+.rotulo{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--destaque-2);font-weight:600;margin-bottom:10px;display:block}
+section{padding:72px 0}
+.intro-sec{max-width:560px;color:var(--texto-suave);margin-bottom:32px}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-whats{background:var(--whats);color:#fff;box-shadow:0 8px 24px -10px var(--whats)}
+.btn-whats:hover{transform:translateY(-2px)}
+.btn-linha{border:1.5px solid var(--texto);color:var(--texto)}
+
+/* Topo */
+.topo{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--fundo) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marca{font-family:var(--fonte-titulo);font-size:1.3rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px}
+.marca svg{width:28px;height:28px}
+.topo nav{display:none}
+.topo nav a{text-decoration:none;display:inline-block;padding:10px 0;font-size:.92rem;margin-left:26px;color:var(--texto-suave)}
+.topo nav a:hover{color:var(--texto)}
+.topo .btn{min-height:42px;padding:8px 16px;font-size:.9rem}
+
+/* Hero */
+.hero{padding:40px 0 64px;position:relative}
+.hero .wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.selo{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;padding:6px 14px;border-radius:999px;background:var(--fundo-2);margin-bottom:18px}
+.selo::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.selo.aberto{color:#2F6B3F}.selo.fechado{color:#8A4B3C}
+.hero h1{font-size:clamp(2.4rem,10vw,4.4rem);margin-bottom:18px}
+.hero h1 em{color:var(--destaque);font-style:italic}
+.hero p{font-size:1.1rem;color:var(--texto-suave);max-width:460px;margin-bottom:28px}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.hero-arte{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto}
+.respira{transform-origin:200px 200px;animation:respira 8s ease-in-out infinite}
+.respira.r2{animation-delay:-2s}.respira.r3{animation-delay:-4s}
+@keyframes respira{0%,100%{transform:scale(.92)}50%{transform:scale(1.04)}}
+.dica-respira{text-align:center;font-size:.8rem;color:var(--texto-suave);letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+
+/* Serviços */
+.servicos{background:var(--fundo-2)}
+#lista-servicos{list-style:none;display:grid;gap:14px}
+.servico{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;background:var(--fundo);border-radius:var(--raio);padding:22px;border:1px solid var(--linha)}
+.servico h3{font-size:1.25rem;margin-bottom:4px}
+.servico p{font-size:.93rem;color:var(--texto-suave)}
+.preco{font-family:var(--fonte-titulo);font-size:1.3rem;color:var(--destaque);white-space:nowrap;font-weight:400}
+.obs{font-size:.85rem;color:var(--texto-suave);margin-top:18px}
+
+/* Galeria */
+.galeria-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.galeria-grid figure{background:var(--fundo-2);border-radius:var(--raio);overflow:hidden;position:relative}
+.galeria-grid figure:first-child{grid-column:span 2}
+.galeria-grid figure:last-child{grid-column:span 2}
+.galeria-grid figure:last-child svg{max-height:190px;margin:0 auto}
+.galeria-grid svg{width:100%;height:auto}
+.galeria-grid figcaption{position:absolute;left:12px;bottom:12px;font-size:.78rem;background:var(--fundo);padding:4px 12px;border-radius:999px}
+
+/* Horários */
+.horarios{background:var(--destaque);color:var(--fundo)}
+.horarios .rotulo{color:#CFD6C1}
+.horarios .grid{display:grid;gap:32px}
+.horarios p{color:#DCE1D2}
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px 4px;border-bottom:1px solid rgba(239,234,226,.2);text-align:left;font-weight:400}
+td{text-align:right;font-variant-numeric:tabular-nums}
+tr.hoje th,tr.hoje td{font-weight:700;color:#fff}
+.horarios .selo{background:rgba(239,234,226,.12)}
+.horarios .selo.aberto{color:#BFE3C4}.horarios .selo.fechado{color:#F1C4B5}
+
+/* Localização e contato */
+.local .grid{display:grid;gap:24px}
+.mapa{border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);background:var(--fundo-2)}
+.cartao{background:var(--fundo-2);border-radius:var(--raio);padding:26px}
+.cartao h3{font-size:1.35rem;margin-bottom:6px}
+.cartao address{font-style:normal;color:var(--texto-suave);margin-bottom:18px}
+.contatos{list-style:none;display:grid;gap:10px;margin-top:22px}
+.contatos li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--linha);padding-top:10px;font-size:.95rem}
+.contatos span{color:var(--texto-suave)}
+.contatos a{display:inline-block;padding:8px 0;font-weight:600}
+.cta-final{text-align:center;padding:64px 0}
+.cta-final p{color:var(--texto-suave);margin:0 auto 24px;max-width:460px}
+
+/* Rodapé */
+footer{border-top:1px solid var(--linha);padding:28px 0 100px;font-size:.88rem;color:var(--texto-suave)}
+footer .wrap{display:grid;gap:10px}
+.demo{background:var(--fundo-2);border-radius:12px;padding:14px 16px;color:var(--texto)}
+.demo a{display:inline-block;padding:6px 0;font-weight:700;color:var(--destaque)}
+
+/* Botão flutuante */
+.flutuante{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--whats);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.45)}
+.flutuante svg{width:30px;height:30px}
+
+/* Revelar ao rolar */
+.js-reveal .revelar{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.js-reveal .revelar.visivel{opacity:1;transform:none}
+
+@media (min-width:760px){
+  .topo nav{display:block}
+  .hero{padding:72px 0 96px}
+  .hero .wrap{grid-template-columns:1.1fr 1fr;align-items:center}
+  #lista-servicos{grid-template-columns:1fr 1fr}
+  .galeria-grid{grid-template-columns:repeat(3,1fr)}
+  .galeria-grid figure:first-child{grid-column:span 2;grid-row:span 2}
+  .galeria-grid figure:last-child{grid-column:auto}
+  .galeria-grid figure:last-child svg{max-height:none}
+  .horarios .grid,.local .grid{grid-template-columns:1fr 1fr;align-items:center}
+  section{padding:96px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Cerne Pilates, início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="var(--destaque)" stroke-width="2"/><circle cx="16" cy="16" r="3.5" fill="var(--acento)"/></svg>
+      <span data-c="nome">Cerne Pilates</span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#servicos">Aulas</a><a href="#galeria">Estúdio</a><a href="#horarios">Horários</a><a href="#local">Onde estamos</a>
+    </nav>
+    <a class="btn btn-whats" data-wa href="#contato" aria-label="Agendar pelo WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+      Agendar
+    </a>
+  </div>
+</header>
+
+<main id="conteudo">
+<!-- TOPO / CHAMADA -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="selo" data-status aria-live="polite">Horário de atendimento</span>
+      <h1>Volte para o centro do seu <em>próprio corpo</em>.</h1>
+      <p data-c="chamada">Pilates em aparelhos e solo, em turmas de até 3 alunos. Postura, força e respiração no seu ritmo.</p>
+      <div class="hero-acoes">
+        <a class="btn btn-whats" data-wa href="#contato">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          Agendar aula experimental
+        </a>
+        <a class="btn btn-linha" href="#servicos">Ver planos</a>
+      </div>
+    </div>
+    <div class="hero-arte" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle class="respira" cx="200" cy="200" r="180" fill="var(--fundo-2)"/>
+        <circle class="respira r2" cx="200" cy="200" r="132" fill="none" stroke="var(--destaque-2)" stroke-width="1.5" opacity=".6"/>
+        <circle class="respira r3" cx="200" cy="200" r="86" fill="none" stroke="var(--acento)" stroke-width="1.5" opacity=".7"/>
+        <!-- figura em ponte (shoulder bridge) -->
+        <g fill="none" stroke="var(--destaque)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M110 262 L150 262"/>
+          <path d="M150 262 Q205 190 252 214"/>
+          <path d="M252 214 L274 262 L300 262"/>
+          <path d="M160 262 L196 262" stroke-width="6" opacity=".5"/>
+        </g>
+        <circle cx="104" cy="250" r="14" fill="var(--destaque)"/>
+        <rect x="80" y="276" width="240" height="8" rx="4" fill="var(--acento)" opacity=".8"/>
+      </svg>
+      <p class="dica-respira">inspire… expire…</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos" id="servicos">
+  <div class="wrap">
+    <span class="rotulo">Aulas e planos</span>
+    <h2 class="revelar">Escolha como quer começar</h2>
+    <p class="intro-sec revelar">Avaliação postural na primeira aula. Aulas de 50 minutos com instrutora o tempo todo ao seu lado.</p>
+    <ul id="lista-servicos" class="revelar"></ul>
+    <p class="obs">Valores de exemplo. Pagamento por Pix, cartão ou débito.</p>
+  </div>
+</section>
+
+<!-- GALERIA (arte em SVG, sem fotos) -->
+<section id="galeria">
+  <div class="wrap">
+    <span class="rotulo">O estúdio</span>
+    <h2 class="revelar">Aparelhos para cada fase</h2>
+    <p class="intro-sec revelar">Reformer, cadeira, barril e acessórios. Ambiente climatizado, luz natural e silêncio.</p>
+    <div class="galeria-grid revelar">
+      <figure>
+        <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração de um aparelho reformer">
+          <rect width="400" height="300" fill="var(--fundo-2)"/>
+          <circle cx="320" cy="70" r="40" fill="var(--acento)" opacity=".35"/>
+          <rect x="40" y="170" width="320" height="14" rx="7" fill="var(--destaque)"/>
+          <rect x="60" y="184" width="10" height="50" fill="var(--destaque)"/><rect x="330" y="184" width="10" height="50" fill="var(--destaque)"/>
+          <rect x="120" y="146" width="120" height="24" rx="8" fill="var(--acento)"/>
+          <rect x="132" y="126" width="22" height="20" rx="5" fill="var(--destaque-2)"/>
+          <path d="M240 158 C270 150 290 166 320 158" stroke="var(--texto)" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+          <rect x="322" y="110" width="10" height="60" rx="5" fill="var(--destaque)"/>
+        </svg>
+        <figcaption>Reformer</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Ilustração de uma bola suíça">
+          <rect width="200" height="200" fill="var(--fundo-2)"/>
+          <ellipse cx="100" cy="166" rx="60" ry="8" fill="var(--texto)" opacity=".12"/>
+          <circle cx="100" cy="104" r="60" fill="var(--destaque-2)"/>
+          <path d="M44 96 Q100 130 156 96" stroke="var(--fundo)" stroke-width="3" fill="none" opacity=".6"/>
+          <circle cx="78" cy="78" r="12" fill="var(--fundo)" opacity=".35"/>
+        </svg>
+        <figcaption>Bola suíça</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Ilustração de um anel de pilates">
+          <rect width="200" height="200" fill="var(--fundo-2)"/>
+          <circle cx="100" cy="100" r="58" fill="none" stroke="var(--acento)" stroke-width="12"/>
+          <rect x="30" y="86" width="20" height="28" rx="8" fill="var(--destaque)"/><rect x="150" y="86" width="20" height="28" rx="8" fill="var(--destaque)"/>
+        </svg>
+        <figcaption>Anel mágico</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Ilustração de uma cadeira de pilates">
+          <rect width="200" height="200" fill="var(--fundo-2)"/>
+          <rect x="50" y="70" width="100" height="90" rx="10" fill="var(--destaque)"/>
+          <rect x="50" y="62" width="100" height="16" rx="6" fill="var(--acento)"/>
+          <rect x="60" y="150" width="80" height="8" rx="4" fill="var(--fundo)" transform="rotate(-8 100 154)"/>
+          <path d="M80 104 v30 M120 104 v30" stroke="var(--fundo)" stroke-width="3" stroke-dasharray="4 4"/>
+        </svg>
+        <figcaption>Chair</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Ilustração de tapete com faixa elástica">
+          <rect width="200" height="200" fill="var(--fundo-2)"/>
+          <rect x="24" y="120" width="152" height="22" rx="11" fill="var(--destaque-2)"/>
+          <path d="M40 120 c0-60 40-80 60-80 s60 20 60 80" stroke="var(--acento)" stroke-width="8" fill="none" stroke-linecap="round"/>
+        </svg>
+        <figcaption>Mat e faixa</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Ilustração de um barril de pilates">
+          <rect width="200" height="200" fill="var(--fundo-2)"/>
+          <path d="M40 160 V120 A60 60 0 0 1 160 120 V160 Z" fill="var(--acento)"/>
+          <path d="M150 160 V50 M170 160 V50" stroke="var(--destaque)" stroke-width="6"/>
+          <path d="M150 70 H170 M150 90 H170 M150 110 H170 M150 130 H170" stroke="var(--destaque)" stroke-width="4"/>
+        </svg>
+        <figcaption>Barril</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIOS -->
+<section class="horarios" id="horarios">
+  <div class="wrap grid">
+    <div class="revelar">
+      <span class="rotulo">Horários</span>
+      <h2>Turmas de segunda a sábado</h2>
+      <p>Aulas com hora marcada. Chame no WhatsApp para ver as vagas da semana.</p>
+      <p style="margin-top:18px"><span class="selo" data-status aria-live="polite">Horário de atendimento</span></p>
+    </div>
+    <table class="revelar" aria-label="Horário de funcionamento"><tbody id="tabela-horarios"></tbody></table>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO E CONTATO -->
+<section class="local" id="local">
+  <div class="wrap">
+    <span class="rotulo">Localização e contato</span>
+    <h2 class="revelar">Onde estamos</h2>
+    <div class="grid" id="contato">
+      <div class="mapa revelar">
+        <svg viewBox="0 0 400 260" role="img" aria-label="Mapa ilustrativo do bairro com o estúdio marcado">
+          <rect width="400" height="260" fill="var(--fundo-2)"/>
+          <path d="M0 80 H400 M0 190 H400 M90 0 V260 M260 0 V260" stroke="var(--fundo)" stroke-width="16"/>
+          <path d="M0 140 C120 120 220 170 400 130" stroke="var(--fundo)" stroke-width="10" fill="none"/>
+          <rect x="290" y="20" width="90" height="44" rx="8" fill="var(--destaque-2)" opacity=".35"/>
+          <circle cx="175" cy="135" r="30" fill="var(--acento)" opacity=".25"/>
+          <path d="M175 140 c-14-18-22-28-22-38a22 22 0 0 1 44 0c0 10-8 20-22 38z" fill="var(--destaque)"/>
+          <circle cx="175" cy="102" r="8" fill="var(--fundo)"/>
+        </svg>
+      </div>
+      <div class="cartao revelar">
+        <h3 data-c="nome">Cerne Pilates</h3>
+        <address><span data-c="endereco">Rua Rio Içá, 210</span> · <span data-c="bairro">Vieiralves</span><br><span data-c="cidade">Manaus - AM</span></address>
+        <a class="btn btn-linha" data-maps href="#">Abrir no mapa</a>
+        <ul class="contatos">
+          <li><span>WhatsApp</span><a data-wa href="#">Conversar agora</a></li>
+          <li><span>Telefone</span><a data-tel href="#">(92) 90000-0000</a></li>
+          <li><span>Instagram</span><a data-insta href="#">@cernepilates</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="wrap revelar">
+    <h2>Sua primeira aula é por nossa conta.</h2>
+    <p>Mande uma mensagem com o melhor dia e horário. A gente confirma em minutos.</p>
+    <a class="btn btn-whats" data-wa href="#contato">Quero agendar</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span data-ano>2026</span> <span data-c="nome">Cerne Pilates</span>. Todos os direitos reservados.</p>
+    <!-- ✏️ Faixa de demonstração: apague este parágrafo quando o site for de um cliente -->
+    <p class="demo">Modelo de demonstração. Quer um site assim? <a data-fil href="#">Fale com a FIL Tech Softwares</a></p>
+  </div>
+</footer>
+
+<a class="flutuante" data-wa href="#contato" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+/* =====================================================================
+   ✏️ DADOS DO NEGÓCIO — troque aqui para adaptar a um cliente
+   (texto entre aspas; mantenha as vírgulas no fim de cada linha)
+   ===================================================================== */
+var CONFIG = {
+  nome: "Cerne Pilates",
+  ramo: "estúdio de pilates",            // usado na mensagem para a FIL Tech
+  chamada: "Pilates em aparelhos e solo, em turmas de até 3 alunos. Postura, força e respiração no seu ritmo.",
+  whatsapp: "5592900000000",             // só números: 55 + DDD + número
+  telefoneExibicao: "(92) 90000-0000",   // como o número aparece escrito
+  mensagemWhatsapp: "Olá! Vim pelo site e quero agendar uma aula experimental.",
+  instagram: "@cernepilates",
+  endereco: "Rua Rio Içá, 210",
+  bairro: "Vieiralves",
+  cidade: "Manaus - AM",
+  fusoHorario: "America/Manaus",         // usado no selo "Aberto agora"
+  tipoSchema: "ExerciseGym",             // tipo de negócio para o Google (schema.org)
+
+  // Horários: ["abre", "fecha"] no formato 24h, ou null = fechado
+  horarios: {
+    seg: ["06:00", "21:00"],
+    ter: ["06:00", "21:00"],
+    qua: ["06:00", "21:00"],
+    qui: ["06:00", "21:00"],
+    sex: ["06:00", "20:00"],
+    sab: ["08:00", "12:00"],
+    dom: null
+  },
+
+  // Serviços: adicione, remova ou edite os blocos { ... }
+  servicos: [
+    { nome: "Aula experimental", descricao: "50 min com avaliação postural.", preco: "Grátis" },
+    { nome: "Plano 2x por semana", descricao: "8 aulas por mês em aparelhos.", preco: "R$ 380/mês" },
+    { nome: "Plano 3x por semana", descricao: "12 aulas por mês em aparelhos.", preco: "R$ 490/mês" },
+    { nome: "Aula avulsa", descricao: "Para encaixar quando quiser.", preco: "R$ 70" },
+    { nome: "Pilates para gestantes", descricao: "Turma especial com acompanhamento.", preco: "R$ 420/mês" },
+    { nome: "Aula individual", descricao: "Só você e a instrutora.", preco: "R$ 120" }
+  ]
+};
+
+/* ✏️ WhatsApp da FIL Tech Softwares (link do rodapé). Só números: 55 + DDD + número */
+var FIL_WHATSAPP = "5592993680460";
+</script>
+<script>
+/* =====================================================================
+   DAQUI PARA BAIXO NÃO PRECISA MEXER: o código lê o CONFIG e monta a página.
+   ===================================================================== */
+(function () {
+  var C = CONFIG;
+  function $(s) { return document.querySelector(s); }
+  function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function digitos(s) { return String(s).replace(/\D/g, ''); }
+  function linkWhats(numero, msg) {
+    return 'https://wa.me/' + digitos(numero) + (msg ? '?text=' + encodeURIComponent(msg) : '');
+  }
+
+  // Textos simples: qualquer elemento com data-c="chave" recebe CONFIG.chave
+  $$('[data-c]').forEach(function (el) {
+    var v = C[el.getAttribute('data-c')];
+    if (v != null) el.textContent = v;
+  });
+
+  // Links
+  $$('[data-wa]').forEach(function (a) {
+    a.href = linkWhats(C.whatsapp, C.mensagemWhatsapp);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  $$('[data-tel]').forEach(function (a) {
+    a.href = 'tel:+' + digitos(C.whatsapp);
+    a.textContent = C.telefoneExibicao;
+  });
+  $$('[data-insta]').forEach(function (a) {
+    a.href = 'https://www.instagram.com/' + C.instagram.replace('@', '') + '/';
+    a.textContent = C.instagram;
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  $$('[data-maps]').forEach(function (a) {
+    a.href = 'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent(C.endereco + ', ' + C.bairro + ', ' + C.cidade);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  $$('[data-fil]').forEach(function (a) {
+    a.href = linkWhats(FIL_WHATSAPP, 'Olá! Vi o modelo de site de ' + C.ramo + ' e quero um site assim.');
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  // Serviços e preços
+  var lista = $('#lista-servicos');
+  C.servicos.forEach(function (s) {
+    var li = document.createElement('li');
+    li.className = 'servico';
+    li.innerHTML = '<div><h3></h3><p></p></div><strong class="preco"></strong>';
+    li.querySelector('h3').textContent = s.nome;
+    li.querySelector('p').textContent = s.descricao;
+    li.querySelector('.preco').textContent = s.preco;
+    lista.appendChild(li);
+  });
+
+  // Horários + selo "aberto agora" (no fuso do CONFIG)
+  var chaves = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
+  var nomes = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+  var agora = new Date(new Date().toLocaleString('en-US', { timeZone: C.fusoHorario }));
+  var hoje = agora.getDay();
+  var minutos = agora.getHours() * 60 + agora.getMinutes();
+  function emMin(h) { var p = h.split(':'); return +p[0] * 60 + +p[1]; }
+  var tabela = $('#tabela-horarios');
+  [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
+    var h = C.horarios[chaves[d]];
+    var tr = document.createElement('tr');
+    if (d === hoje) { tr.className = 'hoje'; tr.setAttribute('aria-current', 'date'); }
+    tr.innerHTML = '<th scope="row"></th><td></td>';
+    tr.firstChild.textContent = nomes[d] + (d === hoje ? ' (hoje)' : '');
+    tr.lastChild.textContent = h ? h[0] + ' às ' + h[1] : 'Fechado';
+    tabela.appendChild(tr);
+  });
+  var hh = C.horarios[chaves[hoje]];
+  var aberto = !!hh && minutos >= emMin(hh[0]) && minutos < emMin(hh[1]);
+  $$('[data-status]').forEach(function (el) {
+    el.textContent = aberto ? 'Aberto agora' : 'Fechado agora';
+    el.classList.add(aberto ? 'aberto' : 'fechado');
+  });
+
+  // Dados estruturados para o Google (gerados do CONFIG)
+  var horasLD = [];
+  chaves.forEach(function (k, i) {
+    var h = C.horarios[k];
+    if (h) horasLD.push({ '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][i],
+      opens: h[0], closes: h[1] });
+  });
+  var ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': C.tipoSchema, name: C.nome,
+    description: C.chamada, telephone: '+' + digitos(C.whatsapp), url: location.href,
+    address: { '@type': 'PostalAddress', streetAddress: C.endereco, addressLocality: C.cidade.split(' - ')[0],
+      addressRegion: C.cidade.split(' - ')[1] || '', addressCountry: 'BR' },
+    openingHoursSpecification: horasLD,
+    makesOffer: C.servicos.map(function (s) { return { '@type': 'Offer', name: s.nome, price: digitos(s.preco), priceCurrency: 'BRL' }; })
+  });
+  document.head.appendChild(ld);
+
+  // Ano no rodapé
+  $$('[data-ano]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  // Animação de entrada (desligada para quem prefere menos movimento)
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calmo && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    $$('.revelar').forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
