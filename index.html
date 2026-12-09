@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <!-- ✏️ TROQUE: título e descrição que aparecem no Google e no WhatsApp ao compartilhar o link -->
 <title>Cerne Pilates | Estúdio de Pilates em Manaus</title>
 <meta name="description" content="Cerne Pilates: aulas de pilates em aparelhos e solo, turmas de até 3 alunos, no Vieiralves, Manaus. Agende sua aula experimental pelo WhatsApp.">
@@ -321,8 +322,7 @@ footer .wrap{display:grid;gap:10px}
         <a class="btn btn-linha" data-maps href="#">Abrir no mapa</a>
         <ul class="contatos">
           <li><span>WhatsApp</span><a data-wa href="#">Conversar agora</a></li>
-          <li><span>Telefone</span><a data-tel href="#">(92) 90000-0000</a></li>
-          <li><span>Instagram</span><a data-insta href="#">@cernepilates</a></li>
+          <li><span>Telefone</span><a data-tel href="#">(92) 99368-0460</a></li>
         </ul>
       </div>
     </div>
@@ -359,10 +359,9 @@ var CONFIG = {
   nome: "Cerne Pilates",
   ramo: "estúdio de pilates",            // usado na mensagem para a FIL Tech
   chamada: "Pilates em aparelhos e solo, em turmas de até 3 alunos. Postura, força e respiração no seu ritmo.",
-  whatsapp: "5592900000000",             // só números: 55 + DDD + número
-  telefoneExibicao: "(92) 90000-0000",   // como o número aparece escrito
+  whatsapp: "5592993680460",             // só números: 55 + DDD + número
+  telefoneExibicao: "(92) 99368-0460",   // como o número aparece escrito
   mensagemWhatsapp: "Olá! Vim pelo site e quero agendar uma aula experimental.",
-  instagram: "@cernepilates",
   endereco: "Rua Rio Içá, 210",
   bairro: "Vieiralves",
   cidade: "Manaus - AM",
@@ -421,11 +420,6 @@ var FIL_WHATSAPP = "5592993680460";
   $$('[data-tel]').forEach(function (a) {
     a.href = 'tel:+' + digitos(C.whatsapp);
     a.textContent = C.telefoneExibicao;
-  });
-  $$('[data-insta]').forEach(function (a) {
-    a.href = 'https://www.instagram.com/' + C.instagram.replace('@', '') + '/';
-    a.textContent = C.instagram;
-    a.target = '_blank'; a.rel = 'noopener';
   });
   $$('[data-maps]').forEach(function (a) {
     a.href = 'https://www.google.com/maps/search/?api=1&query=' +
